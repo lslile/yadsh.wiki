@@ -3,7 +3,7 @@
 A **context** is the scheme by which a target name is resolved into actual hosts.
 This is a **DSM-dialect** feature (`dsh.dsm`). The built-in `DSH` context reads
 flat node-group files; other contexts are loadable helper programs that resolve
-against an external inventory (for example **[[Proxmox Context|Proxmox VE]]**).
+against an external inventory (for example the **[[Proxmox Context]]** helper).
 
 > CSM (`dsh.csm`) also resolves `-N`/`-a` from a flat group-file path, but has no
 > loadable-context mechanism. PSSP (`dsh.pssp`) uses NIS netgroups instead.
