@@ -1,9 +1,9 @@
-# dsh.csm — the CSM dialect
+# dsh.csm - the CSM dialect
 
 `dsh.csm` follows the grammar of the IBM **Cluster Systems Management** `dsh`
 command (**SA22-7933**). CSM is the lineage bridge between PSSP and DSM, so this
 dialect accepts **both** the PSSP working-collective forms (`-w`, `WCOLL`) and the
-DSM node forms (`-n`/`-N`/`-a`, `DSH_LIST`) — and adds CSM-style reporting.
+DSM node forms (`-n`/`-N`/`-a`, `DSH_LIST`) - and adds CSM-style reporting.
 
 > **Watch out:** as in DSM, `-t` is the per-host **timeout** and `-S` selects the
 > remote-shell syntax. See **[[Choosing a Dialect]]**.
@@ -12,15 +12,15 @@ DSM node forms (`-n`/`-N`/`-a`, `DSH_LIST`) — and adds CSM-style reporting.
 
 On the command line:
 
-- `-n node_list` — a node list (or `-` to read stdin);
-- `-w node_list` — a working collective (or `-` to read stdin);
-- `-N nodegroups` — node groups from the group-file search path;
-- `-a` — every node in every group (not valid with `-n`/`-w`).
+- `-n node_list` - a node list (or `-` to read stdin);
+- `-w node_list` - a working collective (or `-` to read stdin);
+- `-N nodegroups` - node groups from the group-file search path;
+- `-a` - every node in every group (not valid with `-n`/`-w`).
 
 When several are given the results are unioned, and `-n` takes precedence over
 `-w` for the base list. If **none** of `-n`/`-w`/`-N`/`-a` is given, the file
 named by `DSH_LIST`, else `WCOLL`, is read. A command-line source *replaces* the
-environment file rather than adding to it — e.g. `-N` alone selects only those
+environment file rather than adding to it - e.g. `-N` alone selects only those
 groups, not the `DSH_LIST`/`WCOLL` contents.
 
 Bracket ranges work as in DSM: `node[1-4,7]`, `n[08-10]`.

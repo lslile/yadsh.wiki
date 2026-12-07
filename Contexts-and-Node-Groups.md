@@ -53,7 +53,7 @@ that name in the trusted context directory (`LIBEXECDIR/yadsh/context`, set by
 `--with-context-path`). yadsh runs it as `NAME nodes` (for `-n`) or `NAME groups`
 (for `-N`), passes the selectors on stdin, and reads `[user@]host[:port]`
 endpoints from its stdout. The helper owns its own selector grammar, config, and
-credentials — yadsh only executes it and reads its output.
+credentials - yadsh only executes it and reads its output.
 
 Select a helper per target with a `context:selector` prefix, or make it the
 default with `-C NAME` / `DSH_CONTEXT`:
@@ -68,15 +68,14 @@ dsh.dsm -C PVE -N unistd uptime          # PVE as the default context
 - The helper and its directory must be owned by root or by you, and not group- or
   world-writable, or the run fails loud.
 - A `dsh.dsm` running as root uses **only** the compiled-in directory.
-- Any helper error — unknown context, untrusted helper, protocol-version
-  mismatch, non-zero exit, or timeout (`DSH_CONTEXT_TIMEOUT`, default 60s) —
-  **aborts** the run rather than resolving to a partial target set.
+- Any helper error - unknown context, untrusted helper, protocol-version
+  mismatch, non-zero exit, or timeout (`DSH_CONTEXT_TIMEOUT`, default 60s) -   **aborts** the run rather than resolving to a partial target set.
 
 ### A note on colons
 
 On the command line the **first colon** of a target is the context separator. So
 a command-line target may not itself contain a colon, and IPv6 address literals
-are not valid as bare command-line targets — use a hostname or a group. The
+are not valid as bare command-line targets - use a hostname or a group. The
 `user@` and `:port` are read only from a *resolved* endpoint (a group-file line or
 helper output), never from a bare command-line token.
 
@@ -85,11 +84,11 @@ helper output), never from a bare command-line token.
 Devices have their own parallel group mechanism: `-D group` / `-A` resolve against
 **`DSH_DEVICEGROUP_PATH`** (default `~/.config/yadsh/devices` then
 `SYSCONFDIR/yadsh/devices`, set by `--with-devicegroup-path`). This is a yadsh
-extension — the IBM DSH context has no device groups. Resolving devices through a
+extension - the IBM DSH context has no device groups. Resolving devices through a
 *loadable* context helper is not yet supported. See device targets in
 **[[dsh.dsm]]**.
 
 ## See also
 
-- **[[Proxmox Context]]** — the bundled PVE helper.
-- **[[dsh.dsm]]** — the dialect that uses contexts.
+- **[[Proxmox Context]]** - the bundled PVE helper.
+- **[[dsh.dsm]]** - the dialect that uses contexts.

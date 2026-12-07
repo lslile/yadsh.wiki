@@ -1,4 +1,4 @@
-# yadsh — yet another distributed shell
+# yadsh - yet another distributed shell
 
 `dsh` (distributed shell) runs a command on many machines in parallel and
 prefixes each line of output with the host it came from, so results from
@@ -15,7 +15,7 @@ host's output a line at a time under one lock.
 
 yadsh builds one of three command-line grammars, chosen at configure time with
 `--enable-dialect`. All three are coinstallable and share the same engine,
-fanout, output collation (`dshbak`), and remote-shell plumbing — only the
+fanout, output collation (`dshbak`), and remote-shell plumbing - only the
 command grammar differs.
 
 | Binary     | Dialect          | Lineage / grammar                                             | Reference |
@@ -27,7 +27,7 @@ command grammar differs.
 `make install` also drops a `dsh` symlink pointing at whichever dialect the
 build selected as the default.
 
-> **Not sure which to use?** See **[[Choosing a Dialect]]** — and note the one
+> **Not sure which to use?** See **[[Choosing a Dialect]]** - and note the one
 > trap up front: `-t` is the remote-shell *syntax* in PSSP but the per-host
 > *timeout* in DSM and CSM.
 
@@ -46,14 +46,14 @@ dsh.csm -n node1,node2 -z uptime
 
 ## Where to go next
 
-- **[[Installation]]** — build it and pick a dialect.
-- **[[Choosing a Dialect]]** — the side-by-side "how do I do X in each dialect".
+- **[[Installation]]** - build it and pick a dialect.
+- **[[Choosing a Dialect]]** - the side-by-side "how do I do X in each dialect".
 - Per-dialect references: **[[dsh.pssp]]**, **[[dsh.dsm]]**, **[[dsh.csm]]**.
-- **[[dshbak]]** — collate and format the output.
-- **[[Contexts and Node Groups]]** — group files and loadable resolvers (DSM).
-- **[[Proxmox Context]]** — resolve Proxmox VE guests as targets (DSM).
-- **[[Contrib Wrappers]]** — `sdsh`, `dshpass`, `dipmi`, `dldapsearch`.
-- **[[IBM Documentation]]** — the authoritative IBM manuals each dialect follows.
+- **[[dshbak]]** - collate and format the output.
+- **[[Contexts and Node Groups]]** - group files and loadable resolvers (DSM).
+- **[[Proxmox Context]]** - resolve Proxmox VE guests as targets (DSM).
+- **[[Contrib Wrappers]]** - `sdsh`, `dshpass`, `dipmi`, `dldapsearch`.
+- **[[IBM Documentation]]** - the authoritative IBM manuals each dialect follows.
 
 ## Project
 

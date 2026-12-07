@@ -1,4 +1,4 @@
-# dsh.dsm — the DSM dialect
+# dsh.dsm - the DSM dialect
 
 `dsh.dsm` follows the grammar of the IBM AIX **Distributed Systems Management**
 (DSM) `dsh` command. It is the richest dialect: it adds loadable contexts,
@@ -6,16 +6,16 @@ file distribution, environment export control, and a separate *device* target
 class.
 
 > **Watch out:** here `-t` is the per-host **timeout** in seconds, and `-S`
-> selects the remote-shell syntax — the reverse of PSSP. See
+> selects the remote-shell syntax - the reverse of PSSP. See
 > **[[Choosing a Dialect]]**.
 
 ## Selecting targets
 
 The target list is the union of:
 
-- `-n node_list` — comma/space-separated nodes (repeatable), with bracket ranges;
-- `-N nodegroups` — node groups resolved on `DSH_NODEGROUP_PATH`;
-- `-a` — every node in every group on the path.
+- `-n node_list` - comma/space-separated nodes (repeatable), with bracket ranges;
+- `-N nodegroups` - node groups resolved on `DSH_NODEGROUP_PATH`;
+- `-a` - every node in every group on the path.
 
 If no targets are given on the command line, the file named by `DSH_NODE_LIST`
 is read (one per line; blank lines and `#` comments ignored).
@@ -35,7 +35,7 @@ dsh.dsm -n 'n[08-10]' uptime      # n08 n09 n10
 `-N` group names resolve through a **context**. The default built-in `DSH`
 context reads flat group files from a search path; other contexts are loadable
 helper programs (e.g. Proxmox VE). A per-target `context:selector` prefix picks a
-context for that target. This is a big topic — see **[[Contexts and Node Groups]]**
+context for that target. This is a big topic - see **[[Contexts and Node Groups]]**
 and **[[Proxmox Context]]**.
 
 ## Options
@@ -72,7 +72,7 @@ and **[[Proxmox Context]]**.
 ## Device targets
 
 Devices are a second target class, reached by their own remote shell with the
-command sent as one raw line — no `DSH_PATH`/locale export and no `-e`/`-E`. A
+command sent as one raw line - no `DSH_PATH`/locale export and no `-e`/`-E`. A
 device can be network equipment whose "shell" is a vendor CLI.
 
 | Option | Meaning |
@@ -84,7 +84,7 @@ device can be network equipment whose "shell" is a vendor CLI.
 | `--device-rsh shell` | device remote shell (default: the node shell) |
 
 Nodes and devices may be combined in one run; a name may not be both. (Resolving
-devices through a loadable context helper is not yet supported — only the
+devices through a loadable context helper is not yet supported - only the
 built-in `DSH` device groups.)
 
 ## File distribution: `-e` and `-E`
@@ -96,7 +96,7 @@ built-in `DSH` device groups.)
 - **`-E file`** ships a local **environment file** and sources it before the
   command (Bourne `VAR=value; export VAR`, or `setenv VAR value` under `-S csh`).
 
-The copy uses a real copy program (`DSH_NODE_RCP` — `scp`/`rcp`, or `rsync` if
+The copy uses a real copy program (`DSH_NODE_RCP` - `scp`/`rcp`, or `rsync` if
 the program name contains `rsync`). A target whose copy fails is reported,
 skipped, and counts toward the exit status. As with IBM `dsh`, copied files are
 **not** removed afterward; the distinctive `/tmp/yadsh.*` name makes them easy to

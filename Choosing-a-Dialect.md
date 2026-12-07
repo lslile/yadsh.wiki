@@ -18,7 +18,7 @@ of any one, see its page: **[[dsh.pssp]]**, **[[dsh.dsm]]**, **[[dsh.csm]]**.
 - **`-t` is not the same flag.** In PSSP, `-t` sets the remote-shell *syntax*
   (`csh|tcsh|sh|ksh`). In DSM and CSM, `-t` is the per-host *timeout* in seconds,
   and the syntax flag is `-S`. So `dsh.dsm -t ksh` is an error (`ksh` is not a
-  number) — you want `-S ksh`.
+  number) - you want `-S ksh`.
 - **Timeout.** PSSP has no timeout *flag*; set `DSH_TIMEOUT` in the environment.
   DSM and CSM use `-t <seconds>` (or `DSH_TIMEOUT`).
 - **The host-list environment variable differs:** `WCOLL` (PSSP),
@@ -27,7 +27,7 @@ of any one, see its page: **[[dsh.pssp]]**, **[[dsh.dsm]]**, **[[dsh.csm]]**.
   domain.
 - **DSM only:** loadable contexts (`-C`, `context:selector`), file distribution
   (`-e`/`-E`), environment scrub (`-X`), and device targets (`-d`/`-D`/`-A`).
-- **CSM only:** reporting — `-R`/`--reports <dir>`, `--reportName`,
+- **CSM only:** reporting - `-R`/`--reports <dir>`, `--reportName`,
   `--noReporting`, `-W`/`--noFileWriting`, `--noLogging`.
 - **DSM and CSM (not PSSP):** `-z` exit-status report, and `-S` for syntax.
 
@@ -57,7 +57,7 @@ offers `-i`.
 Pick the grammar your existing scripts and habits already expect:
 
 - **PSSP** for classic `-w`/`WCOLL` sites.
-- **DSM** for AIX DSM `-n`/`-N` sites — and the only dialect with loadable
+- **DSM** for AIX DSM `-n`/`-N` sites - and the only dialect with loadable
   contexts, file distribution, and device targets.
 - **CSM** when you want to accept both the PSSP and DSM target forms, or want
   CSM-style per-host report files.

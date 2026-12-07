@@ -5,10 +5,10 @@ Those manuals are the specification for the grammar; yadsh follows them "no more
 no less" (with documented exceptions where a feature has no backend on a generic
 host). The links below are the references each dialect adheres to.
 
-## PSSP — `dsh.pssp`
+## PSSP - `dsh.pssp`
 
 **IBM PSSP (Parallel System Support Programs for AIX) Command and Technical
-Reference, Volume 1 (SA22-7351)** — the `dsh` command. PSSP's last release was
+Reference, Volume 1 (SA22-7351)** - the `dsh` command. PSSP's last release was
 3.5, so this is effectively the final edition.
 
 - `dsh` page: http://ps-2.kev009.com/pssp/cmdsv1/am0crmst08.html#HDRDSH
@@ -16,7 +16,7 @@ Reference, Volume 1 (SA22-7351)** — the `dsh` command. PSSP's last release was
 
 See **[[dsh.pssp]]**.
 
-## DSM — `dsh.dsm`
+## DSM - `dsh.dsm`
 
 **IBM AIX Distributed Systems Management (DSM) `dsh`**, in the AIX Commands
 Reference. DSM ships in AIX (filesets `dsm.core` / `dsm.dsh`), so the current AIX
@@ -27,10 +27,10 @@ release is canonical.
 
 See **[[dsh.dsm]]**.
 
-## CSM — `dsh.csm`
+## CSM - `dsh.csm`
 
 **IBM Cluster Systems Management for Linux, Command and Technical Reference,
-v1.3.2 (SA22-7933-01)** — the `dsh` command (around p. 54). Products 5765-E88 /
+v1.3.2 (SA22-7933-01)** - the `dsh` command (around p. 54). Products 5765-E88 /
 5765-G16.
 
 - PDF: https://public.dhe.ibm.com/eserver/xseries/am7cl100.pdf

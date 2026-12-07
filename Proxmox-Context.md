@@ -1,7 +1,7 @@
 # Proxmox VE Context
 
 `PVE` is a bundled **loadable context helper** for `dsh.dsm` that resolves
-Proxmox VE guests and nodes into ssh endpoints — so a `dsh.dsm` target can name a
+Proxmox VE guests and nodes into ssh endpoints - so a `dsh.dsm` target can name a
 PVE selection ("all guests tagged `web`") instead of a host list. It depends only
 on the Python 3 standard library, and almost all resolution is a single
 `GET /cluster/resources` API call.
@@ -36,7 +36,7 @@ stanza in the config. Filters are ANDed. Recognized keys:
 | `tag` | a guest tag; accepts a shell glob (`tag=web*`); needs **VM.Audit** |
 | `pool` | a resource pool; needs **Pool.Audit** |
 | `on` | restrict to guests resident on the named hypervisor node |
-| `vmid` | a VM/CT id: exact, or a range — `vmid=100-120`, `vmid=200-` (≥200), `vmid=-150` (≤150) |
+| `vmid` | a VM/CT id: exact, or a range - `vmid=100-120`, `vmid=200-` (≥200), `vmid=-150` (≤150) |
 | `name` | a guest name; accepts a shell glob (`name=db-??`, `name=web*`) |
 | `type` | `qemu` or `lxc` |
 | `status` | `running` (default), `stopped`, or `all` |
@@ -51,9 +51,9 @@ login for every host the selector resolves to (overriding the config default and
 
 Settings are read from an INI file, user file winning key by key:
 
-1. `~/.config/yadsh/context/PVE.conf` (honoring `$XDG_CONFIG_HOME`) — **must be
+1. `~/.config/yadsh/context/PVE.conf` (honoring `$XDG_CONFIG_HOME`) - **must be
    mode 0600**; the only place a `token_secret` may appear.
-2. `SYSCONFDIR/yadsh/context/PVE.conf` — system, non-secret cluster definitions.
+2. `SYSCONFDIR/yadsh/context/PVE.conf` - system, non-secret cluster definitions.
 
 A minimal cluster stanza:
 
@@ -118,7 +118,7 @@ The verb is the final colon-separated word, so an ordinary filter like
 ## Failure behavior
 
 A non-zero exit (with a message on stderr) is a **loud failure that aborts the
-`dsh.dsm` run** — it never resolves to an empty or partial target set.
+`dsh.dsm` run** - it never resolves to an empty or partial target set.
 
 ## Examples
 

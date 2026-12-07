@@ -1,4 +1,4 @@
-# dsh.pssp — the PSSP dialect
+# dsh.pssp - the PSSP dialect
 
 `dsh.pssp` follows the grammar of the IBM PSSP `dsh` command (Command and
 Technical Reference, Volume 1, **SA22-7351**). It is the default build, so
@@ -39,7 +39,7 @@ named with a leading `@` (resolved via NIS).
 | `-d` / `-D` | set `rsh`'s `-f` / `-F` flag (rsh only) |
 | `-h` / `-V` | usage / version |
 
-`-V` prints `dsh.pssp (yadsh) VERSION` — the leading token lets a wrapper detect
+`-V` prints `dsh.pssp (yadsh) VERSION` - the leading token lets a wrapper detect
 the dialect. (`-V` is a yadsh extension; IBM PSSP `dsh` has none.)
 
 ## Key environment variables
@@ -87,12 +87,12 @@ RCMD_PGM=secrshell dsh -w host1,host2 hostname
 ## Compatibility
 
 Follows IBM PSSP `dsh` (SA22-7351); that page is authoritative (see
-**[[IBM Documentation]]**). `-a`, `-G`, and `-N` are not implemented — they are
+**[[IBM Documentation]]**). `-a`, `-G`, and `-N` are not implemented - they are
 specific to the PSSP System Data Repository. `dsh.pssp` has no `-z`; exit-status
 display is a DSM/CSM feature.
 
 ## See also
 
-- **[[dshbak]]** — collate and format output.
+- **[[dshbak]]** - collate and format output.
 - **[[Choosing a Dialect]]**, **[[dsh.dsm]]**, **[[dsh.csm]]**.
-- **[[IBM Documentation]]** — the SA22-7351 `dsh` page.
+- **[[IBM Documentation]]** - the SA22-7351 `dsh` page.

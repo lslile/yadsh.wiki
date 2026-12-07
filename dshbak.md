@@ -1,8 +1,8 @@
-# dshbak — format and collate dsh output
+# dshbak - format and collate dsh output
 
 `dsh` prefixes every output line with `host: `. `dshbak` reads that stream on
 standard input and reformats it **grouped by host**, each host's output under a
-header naming it. It is a filter — always used on the right of a pipe from `dsh`.
+header naming it. It is a filter - always used on the right of a pipe from `dsh`.
 
 ```sh
 dsh -w host1,host2,host3 CMD | dshbak        # per-host blocks, sorted
@@ -63,7 +63,7 @@ peacock: Linux
 
 ## Notes
 
-- `dshbak` is dialect-agnostic — pipe `dsh.pssp`, `dsh.dsm`, or `dsh.csm` into it
+- `dshbak` is dialect-agnostic - pipe `dsh.pssp`, `dsh.dsm`, or `dsh.csm` into it
   the same way.
 - It is a C reimplementation; no Perl or `Digest::MD5` dependency. `-c` matches
   IBM PSSP `dshbak`; `-x` matches the later IBM DSM `dshbak`.
